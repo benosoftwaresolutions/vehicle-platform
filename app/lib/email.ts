@@ -676,6 +676,30 @@ export async function sendMotReminder({
   const urgencyLabel = urgency === "urgent" ? "⚠️ Urgent — " : ""
   const unsub = reminderUnsubscribe(userId)
 
+  if (daysUntilExpiry < 0) {
+    const daysAgo = -daysUntilExpiry
+    await sendWithRetry({
+      from: FROM,
+      to: customerEmail,
+      headers: unsub.headers,
+      subject: `⚠️ MOT expired ${daysAgo} day${daysAgo === 1 ? "" : "s"} ago — ${registration}`,
+      html: emailBase(html`
+        <h2 style="font-size:22px;font-weight:600;color:#111110;margin:0 0 6px;letter-spacing:-0.02em;">Your MOT has expired</h2>
+        <p style="color:#6b6a66;font-size:14px;margin:0 0 16px;">Hi ${customerName}, the MOT on your vehicle expired on <strong style="color:#dc2626;">${formatDate(motExpiry)}</strong>. It's illegal to drive without a valid MOT, except to a pre-booked test, and it can affect your insurance. Book a test as soon as you can.</p>
+        ${dataTable([
+          ["Vehicle", `${make} ${model}`],
+          ["Registration", registration],
+          ["MOT expired", formatDate(motExpiry)],
+        ])}
+        <p style="margin-top:24px;">
+          <a href="${APP_URL}/garages" style="display:inline-block;background:#111110;color:#ffffff;padding:12px 24px;border-radius:100px;font-size:14px;font-weight:600;text-decoration:none;">Book an MOT on Fyca</a>
+        </p>
+        <p style="margin-top:16px;font-size:13px;color:#6b6a66;">Already sorted? Update the MOT date in <a href="${APP_URL}/vehicles" style="color:#111110;">My Vehicles</a> and we'll stop reminding you.</p>
+      `, unsub.footer),
+    })
+    return
+  }
+
   await sendWithRetry({
     from: FROM,
     to: customerEmail,
@@ -777,6 +801,35 @@ export async function sendBookingDeclinedToCustomer({
       ${noteBlock}
       ${alternativeBlock}
       <p style="margin-top:20px;font-size:14px;color:#444441;">You can search for another available garage or try a different date.</p>
+    `),
+  })
+}
+
+/** To the customer when a request passes its time without the garage answering. */
+export async function sendBookingExpiredToCustomer({
+  customerEmail,
+  customerName,
+  garageName,
+  service,
+  date,
+  time,
+}: {
+  customerEmail: string
+  customerName: string
+  garageName: string
+  service: string
+  date: Date
+  time: string
+}) {
+  await sendWithRetry({
+    from: FROM,
+    to: customerEmail,
+    subject: `Your booking request wasn't confirmed — ${service} at ${garageName}`,
+    html: emailBase(html`
+      <h2 style="font-size:22px;font-weight:600;color:#111110;margin:0 0 6px;letter-spacing:-0.02em;">Your request wasn't confirmed in time</h2>
+      <p style="color:#6b6a66;font-size:14px;margin:0;">Hi ${customerName}, <strong style="color:#111110;">${garageName}</strong> didn't confirm your request for <strong style="color:#111110;">${service}</strong> on <strong style="color:#111110;">${formatDate(date)} at ${time}</strong> before the appointment time, so it has been closed. Please don't go to the garage for this slot.</p>
+      <p style="margin-top:20px;font-size:14px;color:#444441;">You can book another time or try a different garage.</p>
+      ${emailButton("Find a garage", `${APP_URL}/garages`)}
     `),
   })
 }

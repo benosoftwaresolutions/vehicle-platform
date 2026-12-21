@@ -1,4 +1,4 @@
-name: Booking reminders (12h / 1h)
+name: Booking jobs (12h / 1h reminders, expire unanswered requests)
 
 # Vercel Hobby only allows daily crons, so GitHub Actions pings the
 # reminder endpoint every 15 minutes instead. Needs a repo secret
@@ -18,3 +18,8 @@ jobs:
           curl --fail --silent --show-error \
             -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
             https://www.fyca.co.uk/api/cron/send-reminders
+      - name: Expire unanswered requests
+        run: |
+          curl --fail --silent --show-error \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            https://www.fyca.co.uk/api/cron/expire-bookings

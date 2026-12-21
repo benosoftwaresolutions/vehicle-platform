@@ -93,7 +93,11 @@ Watch both inboxes (and spam — Resend sender reputation is new).
 
 ## P2 — Background polish (evenings, not launch-blocking)
 
-- [ ] Cron reminders: hit /api/cron/reminders and /api/cron/mot-reminders with `Authorization: Bearer CRON_SECRET` — correct emails, wrong secret → 401
+- [ ] Cron auth: hit /api/cron/send-reminders, /api/cron/mot-reminders and /api/cron/expire-bookings with `Authorization: Bearer CRON_SECRET` → 200; wrong secret → 401
+- [ ] MOT catch-up: vehicle with MOT 12 days out and no reminder stage → one "14 days"-stage email; run again → nothing sent
+- [ ] MOT overdue: MOT 3 days ago → one "MOT expired" email; run again → nothing; change MOT date → sequence restarts
+- [ ] Expiry: pending booking with a time already passed → status "expired", customer gets "wasn't confirmed" email; shows as Expired for customer, garage and admin
+- [ ] Customer cancels a booking → that slot is offered again
 - [ ] Reviews: customer can leave one after completed booking; rating updates on public page
 - [ ] Inventory + AI insights pages load with real-ish data; no errors with empty data
 - [ ] Rate limit: >5 booking attempts in a minute from one IP → 429

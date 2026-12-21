@@ -14,6 +14,7 @@ const STATUS_STYLES: Record<string, { background: string; color: string; label: 
   declined:             { background: "#eceae4", color: "#111110",  label: "Alternative offered", textDecoration: "line-through" },
   declined_by_customer: { background: "#f4f3ef", color: "#6b6a66",  label: "Cancelled" },
   completed:            { background: "#eceae4", color: "#111110",  label: "Completed" },
+  expired:              { background: "#f4f3ef", color: "#6b6a66",  label: "Not confirmed in time" },
 }
 
 export default async function Bookings() {

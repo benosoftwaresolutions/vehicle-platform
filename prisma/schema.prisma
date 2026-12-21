@@ -41,6 +41,13 @@ model Vehicle {
   motExpiry          DateTime?
   lastServiceDate    DateTime?
   nextServiceDue     DateTime?
+  // Reminder progress. *For = the due date the stage refers to, so renewing the
+  // MOT (new date) automatically restarts the 30/14/7 sequence.
+  // Stage = last reminder sent: 30, 14, 7, or 0 (MOT overdue).
+  motReminderFor       DateTime?
+  motReminderStage     Int?
+  serviceReminderFor   DateTime?
+  serviceReminderStage Int?
   currentMileage     Int?
   notes              String?
   createdAt          DateTime  @default(now())
