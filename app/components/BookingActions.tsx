@@ -250,6 +250,14 @@ export default function BookingActions({ bookingId, currentStatus: serverStatus 
     )
   }
 
+  if (currentStatus === "expired") {
+    return (
+      <span style={{ background: "#f4f3ef", color: "#6b6a66", padding: "6px 14px", borderRadius: 100, fontSize: "0.8rem", fontWeight: 600 }}>
+        Expired
+      </span>
+    )
+  }
+
   if (currentStatus === "declined_by_customer") {
     return (
       <span style={{ background: "#f4f3ef", color: "#6b6a66", padding: "6px 14px", borderRadius: 100, fontSize: "0.8rem", fontWeight: 600 }}>

@@ -9,6 +9,7 @@ const STATUS_LABELS: Record<string, { label: string; color: string }> = {
   declined:             { label: "Declined",    color: "#6b6a66" },
   declined_by_customer: { label: "Cancelled",   color: "#6b6a66" },
   pending:              { label: "Expired",     color: "#6b6a66" },
+  expired:              { label: "Expired",     color: "#6b6a66" },
   confirmed:            { label: "Confirmed",   color: "#111110" },
 }
 

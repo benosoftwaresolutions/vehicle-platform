@@ -89,7 +89,9 @@ export async function getAvailableSlots(garageId: string, dateParam: string): Pr
     where: {
       garageId,
       date: { gte: dayStart, lt: dayEnd },
-      status: { not: "declined" },
+      // Only live bookings hold a slot: declined, customer-cancelled and
+      // expired requests free it again.
+      status: { notIn: ["declined", "declined_by_customer", "expired"] },
     },
     select: { time: true },
   })

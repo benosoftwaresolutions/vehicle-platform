@@ -22,9 +22,10 @@ const STATUS_STYLES: Record<string, { bg: string; color: string; textDecoration?
   declined:             { bg: "#eceae4", color: "#111110", textDecoration: "line-through" },
   declined_by_customer: { bg: "#f4f3ef", color: "#6b6a66" },
   completed:            { bg: "#eceae4", color: "#111110" },
+  expired:              { bg: "#f4f3ef", color: "#6b6a66" },
 }
 
-const ALL_STATUSES = ["pending", "confirmed", "declined", "declined_by_customer", "completed"]
+const ALL_STATUSES = ["pending", "confirmed", "declined", "declined_by_customer", "completed", "expired"]
 
 export default function BookingsTable({ bookings }: { bookings: Booking[] }) {
   const [statusFilter, setStatusFilter] = useState("")
